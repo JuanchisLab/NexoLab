@@ -6,7 +6,7 @@
 REGLAS DE FIRESTORE (Firebase > Firestore > Reglas). Cada persona solo accede a lo suyo:
 rules_version = '2';
 service cloud.firestore { match /databases/{d}/documents {
-  match /users/{uid}/{doc=**} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+  match /libro_taller/{uid}/{doc=**} { allow read, write: if request.auth != null && request.auth.uid == uid; }
 }}
 -->
 <style>
@@ -53,7 +53,7 @@ let U=null,S={},unsub=[],view=(location.hash.slice(1)||'panel'),err='';
 if(CFG.apiKey==='PEGAR'){app.innerHTML='<div class="login"><div class="lc"><h1>Falta configurar</h1><p>Abrí <b>index.html</b> y pegá la configuración de Firebase en <code>CFG</code>.</p></div></div>'}
 else{firebase.initializeApp(CFG);}
 const auth=CFG.apiKey!=='PEGAR'&&firebase.auth(),db=CFG.apiKey!=='PEGAR'&&firebase.firestore();
-const col=e=>db.collection('users').doc(U.uid).collection(e);
+const col=e=>db.collection('libro_taller').doc(U.uid).collection(e);
 const L=(e,id)=>(S[e]||[]).find(x=>x.id===id)||{},nm=(e,id)=>L(e,id).nombre||'—';
 const stock=i=>S.movs.filter(m=>m.insumoId===i.id).reduce((s,m)=>s+(m.tipo==='compra'?1:-1)*m.cant,0);
 const ucosto=i=>{const m=S.movs.filter(m=>m.insumoId===i.id&&m.tipo==='compra').sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];return m?m.costo:null};
