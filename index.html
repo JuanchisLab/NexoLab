@@ -44,7 +44,7 @@ td[data-label]::before{content:attr(data-label) ":";position:absolute;left:0;top
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 // 1) PEGÁ ACÁ la configuración de tu app web de Firebase (Configuración del proyecto > Tus apps > Web)
-const CFG={apiKey:"PEGAR",authDomain:"PEGAR",projectId:"PEGAR",appId:"PEGAR"};
+const CFG={apiKey:"AIzaSyAzMD5nl8LhhgxLOOYzW53ie57aAufWJ4o",authDomain:"portal-2ceb5.firebaseapp.com",projectId:"portal-2ceb5",appId:"1:979377924938:web:f0f00bf7fc140586402fb3"};
 
 const $=(s)=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(n||0),today=()=>new Date().toISOString().slice(0,10),fd=d=>d?d.split('-').reverse().join('/'):'—';
